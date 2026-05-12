@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Great Debate: Should America Have Annexed the Philippines?</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment: #f5f0e8;
+    --parchment-dark: #e8dfc8;
+    --ink: #1a1208;
+    --ink-faded: #4a3f2f;
+    --tr-blue: #1a3a5c;
+    --tr-blue-light: #d4e3f0;
+    --mt-gold: #7a4f1a;
+    --mt-gold-light: #f0e4cc;
+    --student-green: #1a4a2e;
+    --student-green-light: #d4eadb;
+    --border: #c4b89a;
+    --shadow: rgba(26,18,8,0.15);
+  }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background-color: #2a1f0e;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px);
+    min-height: 100vh;
+    color: var(--ink);
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(180deg, #0d0a04 0%, #1a1208 100%);
+    border-bottom: 3px solid #8b6914;
+    padding: 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(139,105,20,0.04) 20px, rgba(139,105,20,0.04) 40px);
+    pointer-events: none;
+  }
+  .header-inner { position: relative; z-index: 1; padding: 2.5rem 1rem 2rem; }
+  .header-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: #8b6914;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    color: #f0e4cc;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .header-title em { font-style: italic; color: #d4a830; }
+  .header-subtitle {
+    font-size: 0.95rem;
+    color: #a09070;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .header-rule {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, #8b6914, transparent);
+    margin: 0 auto;
+  }
+
+  /* SPEAKER LEGEND */
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 1rem;
+    background: rgba(0,0,0,0.3);
+    border-bottom: 1px solid rgba(139,105,20,0.3);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: #c0a878;
+    letter-spacing: 0.05em;
+  }
+  .legend-portrait {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid;
+    object-fit: cover;
+    object-position: top;
+    flex-shrink: 0;
+    background: #333;
+  }
+  .legend-portrait.tr { border-color: #4a7aac; }
+  .legend-portrait.mt { border-color: #c49030; }
+  .legend-portrait.you { border-color: #4a9060; }
+  .legend-initials {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid #4a9060;
+    background: #1a3a24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7acc9a;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+
+  /* MAIN LAYOUT */
+  .main { max-width: 820px; margin: 0 auto; padding: 2rem 1rem 6rem; }
+
+  /* CHAT BUBBLES */
+  .chat-log { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2rem; }
+
+  .message { display: flex; gap: 14px; animation: fadeUp 0.4s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg-portrait-wrap { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .msg-portrait {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    border: 2.5px solid var(--border);
+    background: #333;
+    display: block;
+  }
+  .msg-portrait.tr { border-color: #4a7aac; }
+  .msg-portrait.mt { border-color: #c49030; }
+  .msg-portrait.you { border-color: #4a9060; }
+  .msg-initials {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: 2.5px solid #4a9060;
+    background: #1a3a24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #7acc9a;
+    flex-shrink: 0;
+  }
+  .speaker-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink-faded);
+    white-space: nowrap;
+  }
+  .speaker-tag.tr { color: #4a7aac; }
+  .speaker-tag.mt { color: #c49030; }
+  .speaker-tag.you { color: #4a9060; }
+
+  .bubble-wrap { flex: 1; }
+  .bubble-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .bubble-name.tr { color: var(--tr-blue); }
+  .bubble-name.mt { color: var(--mt-gold); }
+  .bubble-name.you { color: var(--student-green); }
+
+  .bubble {
+    border-radius: 4px 16px 16px 16px;
+    padding: 14px 18px;
+    font-size: 0.97rem;
+    line-height: 1.75;
+    position: relative;
+    border: 1px solid;
+    box-shadow: 3px 3px 12px var(--shadow);
+  }
+  .bubble.tr {
+    background: var(--parchment);
+    border-color: #4a7aac44;
+    border-left: 3px solid #4a7aac;
+  }
+  .bubble.mt {
+    background: var(--parchment);
+    border-color: #c4903044;
+    border-left: 3px solid #c49030;
+  }
+  .bubble.you {
+    background: #f0f7f2;
+    border-color: #4a906044;
+    border-left: 3px solid #4a9060;
+  }
+
+  /* INPUT AREA */
+  .input-section {
+    background: var(--parchment-dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+  .input-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    color: var(--ink-faded);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .input-label::before { content: ''; display: block; width: 20px; height: 1px; background: var(--border); }
+  .input-label::after  { content: ''; display: block; flex: 1; height: 1px; background: var(--border); }
+
+  .quick-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .qp-btn {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.78rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--parchment);
+    color: var(--ink-faded);
+    cursor: pointer;
+    transition: all 0.18s;
+    line-height: 1.3;
+  }
+  .qp-btn:hover { background: white; border-color: #8b6914; color: var(--ink); }
+  .qp-btn.side { border-color: #4a9060; color: #1a4a2e; background: #f0f7f2; }
+  .qp-btn.side:hover { background: #d4eadb; }
+
+  .input-row { display: flex; gap: 10px; }
+  .input-row textarea {
+    flex: 1;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.95rem;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--parchment);
+    color: var(--ink);
+    resize: none;
+    min-height: 68px;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+  }
+  .input-row textarea:focus { outline: none; border-color: #8b6914; }
+  .send-btn {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    padding: 0 20px;
+    border: 1px solid #8b6914;
+    background: #1a1208;
+    color: #d4a830;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+  .send-btn:hover { background: #8b6914; color: #fff; }
+  .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .thinking-row {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: var(--ink-faded);
+    font-style: italic;
+  }
+  .thinking-dots span {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #8b6914;
+    animation: dot-bounce 1.2s infinite;
+    margin: 0 1px;
+  }
+  .thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dot-bounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  /* FOOTER */
+  .site-footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.72rem;
+    color: #6a5a40;
+    letter-spacing: 0.05em;
+    border-top: 1px solid rgba(139,105,20,0.2);
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 560px) {
+    .msg-portrait, .msg-initials { width: 42px; height: 42px; font-size: 12px; }
+    .bubble { font-size: 0.9rem; padding: 10px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <p class="header-eyebrow">History Classroom Debate · 1899 vs. 2026</p>
+    <h1 class="header-title">Was It Right for America to<br><em>Annex the Philippines?</em></h1>
+    <p class="header-subtitle">A conversation across time with Theodore Roosevelt &amp; Mark Twain</p>
+    <div class="header-rule"></div>
+  </div>
+  <div class="legend">
+    <div class="legend-item">
+      <img class="legend-portrait tr"
+           src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIyMCI+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9ImNyIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjkwIi8+PC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMTAwIiBmaWxsPSIjYzhiOTlhIi8+CiAgPCEtLSBDb2F0L3Nob3VsZGVycyAtLT4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMTk1IiByeD0iODAiIHJ5PSI1MCIgZmlsbD0iIzFhMmE0YSIvPgogIDxyZWN0IHg9IjMwIiB5PSIxNTUiIHdpZHRoPSIxNDAiIGhlaWdodD0iNjUiIGZpbGw9IiMxYTJhNGEiLz4KICA8IS0tIFNoaXJ0L3RpZSAtLT4KICA8cmVjdCB4PSI4MCIgeT0iMTU1IiB3aWR0aD0iNDAiIGhlaWdodD0iNjUiIGZpbGw9IiNlOGRmYzgiLz4KICA8cG9seWdvbiBwb2ludHM9IjEwMCwxNTggOTIsMTc1IDEwOCwxNzUiIGZpbGw9IiM4YjFhMWEiLz4KICA8cmVjdCB4PSI5NyIgeT0iMTc1IiB3aWR0aD0iNiIgaGVpZ2h0PSI0NSIgZmlsbD0iIzhiMWExYSIvPgogIDwhLS0gTmVjayAtLT4KICA8cmVjdCB4PSI4NyIgeT0iMTQwIiB3aWR0aD0iMjYiIGhlaWdodD0iMjIiIGZpbGw9IiNjNDk1NmEiLz4KICA8IS0tIEhlYWQgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjExMCIgcng9IjUyIiByeT0iNTgiIGZpbGw9IiNjNDk1NmEiLz4KICA8IS0tIEhhaXIgLSBkYXJrIGJyb3duLCBzbGlja2VkIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI2MiIgcng9IjUyIiByeT0iMjIiIGZpbGw9IiMzYTI1MTAiLz4KICA8cmVjdCB4PSI0OCIgeT0iNjIiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTUiIGZpbGw9IiMzYTI1MTAiLz4KICA8IS0tIEVhcnMgLS0+CiAgPGVsbGlwc2UgY3g9IjQ5IiBjeT0iMTEzIiByeD0iMTAiIHJ5PSIxMyIgZmlsbD0iI2I4ODQ1YSIvPgogIDxlbGxpcHNlIGN4PSIxNTEiIGN5PSIxMTMiIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSIjYjg4NDVhIi8+CiAgPCEtLSBNdXN0YWNoZSAtIGJpZyB3YWxydXMgc3R5bGUgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEyOCIgcng9IjI4IiByeT0iMTAiIGZpbGw9IiMzYTI1MTAiLz4KICA8ZWxsaXBzZSBjeD0iNzgiIGN5PSIxMzEiIHJ4PSIxNiIgcnk9IjgiIGZpbGw9IiMzYTI1MTAiLz4KICA8ZWxsaXBzZSBjeD0iMTIyIiBjeT0iMTMxIiByeD0iMTYiIHJ5PSI4IiBmaWxsPSIjM2EyNTEwIi8+CiAgPCEtLSBNb3V0aCAtLT4KICA8cGF0aCBkPSJNODgsMTM0IFExMDAsMTQwIDExMiwxMzQiIHN0cm9rZT0iIzdhNDAyMCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPCEtLSBSb3VuZCBnbGFzc2VzIC0tPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iMTA4IiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWEzYTEwIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSIxMTUiIGN5PSIxMDgiIHI9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiM1YTNhMTAiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxsaW5lIHgxPSIxMDEiIHkxPSIxMDgiIHgyPSI5OSIgeTI9IjEwOCIgc3Ryb2tlPSIjNWEzYTEwIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8bGluZSB4MT0iNjkiIHkxPSIxMDYiIHgyPSI2MCIgeTI9IjEwMiIgc3Ryb2tlPSIjNWEzYTEwIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8bGluZSB4MT0iMTMxIiB5MT0iMTA2IiB4Mj0iMTQwIiB5Mj0iMTAyIiBzdHJva2U9IiM1YTNhMTAiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gRXllcyBiZWhpbmQgZ2xhc3NlcyAtLT4KICA8ZWxsaXBzZSBjeD0iODUiIGN5PSIxMDgiIHJ4PSI5IiByeT0iNyIgZmlsbD0iI2U4ZGZjOCIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iMTA4IiByPSI1IiBmaWxsPSIjNGEzMDIwIi8+CiAgPGNpcmNsZSBjeD0iODMiIGN5PSIxMDYiIHI9IjEuNSIgZmlsbD0iI2ZmZiIvPgogIDxlbGxpcHNlIGN4PSIxMTUiIGN5PSIxMDgiIHJ4PSI5IiByeT0iNyIgZmlsbD0iI2U4ZGZjOCIvPgogIDxjaXJjbGUgY3g9IjExNSIgY3k9IjEwOCIgcj0iNSIgZmlsbD0iIzRhMzAyMCIvPgogIDxjaXJjbGUgY3g9IjExMyIgY3k9IjEwNiIgcj0iMS41IiBmaWxsPSIjZmZmIi8+CiAgPCEtLSBFeWVicm93cyAtIHRoaWNrIC0tPgogIDxwYXRoIGQ9Ik03Miw5NiBRODUsOTAgOTgsOTUiIHN0cm9rZT0iIzNhMjUxMCIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTAyLDk1IFExMTUsOTAgMTI4LDk2IiBzdHJva2U9IiMzYTI1MTAiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBOb3NlIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIxMjAiIHJ4PSI4IiByeT0iNiIgZmlsbD0iI2I4ODQ1YSIvPgogIDxwYXRoIGQ9Ik05MywxMjAgUTEwMCwxMjYgMTA3LDEyMCIgc3Ryb2tlPSIjYTA3MDQwIiBzdHJva2Utd2lkdGg9IjEuNSIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4="
+           alt="Theodore Roosevelt"
+           onerror="this.style.display='none'">
+      <span>Theodore Roosevelt — Pro-Annexation</span>
+    </div>
+    <div class="legend-item">
+      <img class="legend-portrait mt"
+           src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIyMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMTAwIiBmaWxsPSIjZDRjOGE4Ii8+CiAgPCEtLSBDb2F0L3Nob3VsZGVycyAtIHdoaXRlIHN1aXQgLS0+CiAgPHJlY3QgeD0iMjAiIHk9IjE1NSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI2NSIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDAiIHJ4PSI4NSIgcnk9IjQwIiBmaWxsPSIjZThlNGQ4Ii8+CiAgPCEtLSBMYXBlbHMgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSIxMDAsMTU4IDc1LDE3NSA4NSwyMjAiIGZpbGw9IiNkOGQ0YzgiLz4KICA8cG9seWdvbiBwb2ludHM9IjEwMCwxNTggMTI1LDE3NSAxMTUsMjIwIiBmaWxsPSIjZDhkNGM4Ii8+CiAgPCEtLSBCb3cgdGllIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iODgsMTU4IDEwMCwxNjUgODgsMTcyIiBmaWxsPSIjM2ExYTBhIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIxMTIsMTU4IDEwMCwxNjUgMTEyLDE3MiIgZmlsbD0iIzNhMWEwYSIvPgogIDwhLS0gTmVjayAtLT4KICA8cmVjdCB4PSI4NiIgeT0iMTQwIiB3aWR0aD0iMjgiIGhlaWdodD0iMjIiIGZpbGw9IiNjMDkwNzAiLz4KICA8IS0tIEhlYWQgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEwOCIgcng9IjU0IiByeT0iNjAiIGZpbGw9IiNjMDkwNzAiLz4KICA8IS0tIFdoaXRlIGJ1c2h5IGhhaXIgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjU4IiByeD0iNTYiIHJ5PSIyOCIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSI1NSIgY3k9Ijc4IiByeD0iMTgiIHJ5PSIyOCIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSIxNDUiIGN5PSI3OCIgcng9IjE4IiByeT0iMjgiIGZpbGw9IiNlOGU0ZDgiLz4KICA8cmVjdCB4PSI0NCIgeT0iNTgiIHdpZHRoPSIxMTIiIGhlaWdodD0iMjAiIGZpbGw9IiNlOGU0ZDgiLz4KICA8IS0tIEVhcnMgLS0+CiAgPGVsbGlwc2UgY3g9IjQ3IiBjeT0iMTEyIiByeD0iMTAiIHJ5PSIxNCIgZmlsbD0iI2IwODA2MCIvPgogIDxlbGxpcHNlIGN4PSIxNTMiIGN5PSIxMTIiIHJ4PSIxMCIgcnk9IjE0IiBmaWxsPSIjYjA4MDYwIi8+CiAgPCEtLSBCaWcgd2hpdGUgd2FscnVzIG11c3RhY2hlIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIxMzAiIHJ4PSIzMiIgcnk9IjEyIiBmaWxsPSIjZThlNGQ4Ii8+CiAgPGVsbGlwc2UgY3g9Ijc0IiBjeT0iMTM0IiByeD0iMjAiIHJ5PSIxMCIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSIxMjYiIGN5PSIxMzQiIHJ4PSIyMCIgcnk9IjEwIiBmaWxsPSIjZThlNGQ4Ii8+CiAgPCEtLSBNb3V0aCAtLT4KICA8cGF0aCBkPSJNODgsMTM4IFExMDAsMTQ0IDExMiwxMzgiIHN0cm9rZT0iIzhhNTAzMCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPCEtLSBFeWVzIC0gc2hhcnAsIGtub3dpbmcgbG9vayAtLT4KICA8ZWxsaXBzZSBjeD0iODQiIGN5PSIxMDYiIHJ4PSIxMiIgcnk9IjkiIGZpbGw9IiNmMGVhZDgiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjEwNiIgcj0iNS41IiBmaWxsPSIjNGEzNTIwIi8+CiAgPGNpcmNsZSBjeD0iODIiIGN5PSIxMDQiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8ZWxsaXBzZSBjeD0iMTE2IiBjeT0iMTA2IiByeD0iMTIiIHJ5PSI5IiBmaWxsPSIjZjBlYWQ4Ii8+CiAgPGNpcmNsZSBjeD0iMTE2IiBjeT0iMTA2IiByPSI1LjUiIGZpbGw9IiM0YTM1MjAiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSIxMDQiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8IS0tIEV5ZWJyb3dzIC0gYnVzaHkgd2hpdGUgLS0+CiAgPHBhdGggZD0iTTcxLDk1IFE4NCw4OCA5Nyw5NCIgc3Ryb2tlPSIjZDhkNGM4IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xMDMsOTQgUTExNiw4OCAxMjksOTUiIHN0cm9rZT0iI2Q4ZDRjOCIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIE5vc2UgLSBwcm9taW5lbnQgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEyMCIgcng9IjkiIHJ5PSI4IiBmaWxsPSIjYjA4MDYwIi8+CiAgPHBhdGggZD0iTTkyLDEyMiBRMTAwLDEyOCAxMDgsMTIyIiBzdHJva2U9IiM5YTcwNTAiIHN0cm9rZS13aWR0aD0iMS41IiBmaWxsPSJub25lIi8+CiAgPCEtLSBXcmlua2xlIGxpbmVzIGZvciB3aXNkb20gLS0+CiAgPHBhdGggZD0iTTcyLDEwNCBRNjgsMTA4IDcwLDExNSIgc3Ryb2tlPSIjYTA3MDUwIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNSIvPgogIDxwYXRoIGQ9Ik0xMjgsMTA0IFExMzIsMTA4IDEzMCwxMTUiIHN0cm9rZT0iI2EwNzA1MCIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjUiLz4KPC9zdmc+"
+           alt="Mark Twain"
+           onerror="this.style.display='none'">
+      <span>Mark Twain — Anti-Annexation</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-initials">YOU</div>
+      <span>You — Undecided Student</span>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="chat-log" id="chat-log">
+
+    <!-- Opening: Roosevelt -->
+    <div class="message">
+      <div class="msg-portrait-wrap">
+        <img class="msg-portrait tr"
+             src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIyMCI+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9ImNyIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjkwIi8+PC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMTAwIiBmaWxsPSIjYzhiOTlhIi8+CiAgPCEtLSBDb2F0L3Nob3VsZGVycyAtLT4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMTk1IiByeD0iODAiIHJ5PSI1MCIgZmlsbD0iIzFhMmE0YSIvPgogIDxyZWN0IHg9IjMwIiB5PSIxNTUiIHdpZHRoPSIxNDAiIGhlaWdodD0iNjUiIGZpbGw9IiMxYTJhNGEiLz4KICA8IS0tIFNoaXJ0L3RpZSAtLT4KICA8cmVjdCB4PSI4MCIgeT0iMTU1IiB3aWR0aD0iNDAiIGhlaWdodD0iNjUiIGZpbGw9IiNlOGRmYzgiLz4KICA8cG9seWdvbiBwb2ludHM9IjEwMCwxNTggOTIsMTc1IDEwOCwxNzUiIGZpbGw9IiM4YjFhMWEiLz4KICA8cmVjdCB4PSI5NyIgeT0iMTc1IiB3aWR0aD0iNiIgaGVpZ2h0PSI0NSIgZmlsbD0iIzhiMWExYSIvPgogIDwhLS0gTmVjayAtLT4KICA8cmVjdCB4PSI4NyIgeT0iMTQwIiB3aWR0aD0iMjYiIGhlaWdodD0iMjIiIGZpbGw9IiNjNDk1NmEiLz4KICA8IS0tIEhlYWQgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjExMCIgcng9IjUyIiByeT0iNTgiIGZpbGw9IiNjNDk1NmEiLz4KICA8IS0tIEhhaXIgLSBkYXJrIGJyb3duLCBzbGlja2VkIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI2MiIgcng9IjUyIiByeT0iMjIiIGZpbGw9IiMzYTI1MTAiLz4KICA8cmVjdCB4PSI0OCIgeT0iNjIiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTUiIGZpbGw9IiMzYTI1MTAiLz4KICA8IS0tIEVhcnMgLS0+CiAgPGVsbGlwc2UgY3g9IjQ5IiBjeT0iMTEzIiByeD0iMTAiIHJ5PSIxMyIgZmlsbD0iI2I4ODQ1YSIvPgogIDxlbGxpcHNlIGN4PSIxNTEiIGN5PSIxMTMiIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSIjYjg4NDVhIi8+CiAgPCEtLSBNdXN0YWNoZSAtIGJpZyB3YWxydXMgc3R5bGUgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEyOCIgcng9IjI4IiByeT0iMTAiIGZpbGw9IiMzYTI1MTAiLz4KICA8ZWxsaXBzZSBjeD0iNzgiIGN5PSIxMzEiIHJ4PSIxNiIgcnk9IjgiIGZpbGw9IiMzYTI1MTAiLz4KICA8ZWxsaXBzZSBjeD0iMTIyIiBjeT0iMTMxIiByeD0iMTYiIHJ5PSI4IiBmaWxsPSIjM2EyNTEwIi8+CiAgPCEtLSBNb3V0aCAtLT4KICA8cGF0aCBkPSJNODgsMTM0IFExMDAsMTQwIDExMiwxMzQiIHN0cm9rZT0iIzdhNDAyMCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPCEtLSBSb3VuZCBnbGFzc2VzIC0tPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iMTA4IiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWEzYTEwIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSIxMTUiIGN5PSIxMDgiIHI9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiM1YTNhMTAiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxsaW5lIHgxPSIxMDEiIHkxPSIxMDgiIHgyPSI5OSIgeTI9IjEwOCIgc3Ryb2tlPSIjNWEzYTEwIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8bGluZSB4MT0iNjkiIHkxPSIxMDYiIHgyPSI2MCIgeTI9IjEwMiIgc3Ryb2tlPSIjNWEzYTEwIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8bGluZSB4MT0iMTMxIiB5MT0iMTA2IiB4Mj0iMTQwIiB5Mj0iMTAyIiBzdHJva2U9IiM1YTNhMTAiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gRXllcyBiZWhpbmQgZ2xhc3NlcyAtLT4KICA8ZWxsaXBzZSBjeD0iODUiIGN5PSIxMDgiIHJ4PSI5IiByeT0iNyIgZmlsbD0iI2U4ZGZjOCIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iMTA4IiByPSI1IiBmaWxsPSIjNGEzMDIwIi8+CiAgPGNpcmNsZSBjeD0iODMiIGN5PSIxMDYiIHI9IjEuNSIgZmlsbD0iI2ZmZiIvPgogIDxlbGxpcHNlIGN4PSIxMTUiIGN5PSIxMDgiIHJ4PSI5IiByeT0iNyIgZmlsbD0iI2U4ZGZjOCIvPgogIDxjaXJjbGUgY3g9IjExNSIgY3k9IjEwOCIgcj0iNSIgZmlsbD0iIzRhMzAyMCIvPgogIDxjaXJjbGUgY3g9IjExMyIgY3k9IjEwNiIgcj0iMS41IiBmaWxsPSIjZmZmIi8+CiAgPCEtLSBFeWVicm93cyAtIHRoaWNrIC0tPgogIDxwYXRoIGQ9Ik03Miw5NiBRODUsOTAgOTgsOTUiIHN0cm9rZT0iIzNhMjUxMCIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTAyLDk1IFExMTUsOTAgMTI4LDk2IiBzdHJva2U9IiMzYTI1MTAiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBOb3NlIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIxMjAiIHJ4PSI4IiByeT0iNiIgZmlsbD0iI2I4ODQ1YSIvPgogIDxwYXRoIGQ9Ik05MywxMjAgUTEwMCwxMjYgMTA3LDEyMCIgc3Ryb2tlPSIjYTA3MDQwIiBzdHJva2Utd2lkdGg9IjEuNSIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4="
+             alt="Theodore Roosevelt"
+             onerror="this.outerHTML='<div class=\'msg-initials\' style=\'border-color:#4a7aac;background:#0d2a48;color:#7aacd4;\'>TR</div>'">
+        <span class="speaker-tag tr">Roosevelt</span>
+      </div>
+      <div class="bubble-wrap">
+        <div class="bubble-name tr">Theodore Roosevelt</div>
+        <div class="bubble tr">By Jove, we must not shrink from our duty as a great nation! The Philippines represent America's rightful place on the world stage. We defeated Spain, we liberated those islands, and now it falls to us to guide their people toward civilization and self-governance — in time. To abandon them would be cowardice of the worst order. We are a great nation, and we must behave as beseems a great nation. Commerce, naval power, and national honor all demand that America plant its flag in the Pacific and stay. The strenuous life calls — we do not flinch from it!</div>
+      </div>
+    </div>
+
+    <!-- Opening: Twain -->
+    <div class="message">
+      <div class="msg-portrait-wrap">
+        <img class="msg-portrait mt"
+             src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIyMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMTAwIiBmaWxsPSIjZDRjOGE4Ii8+CiAgPCEtLSBDb2F0L3Nob3VsZGVycyAtIHdoaXRlIHN1aXQgLS0+CiAgPHJlY3QgeD0iMjAiIHk9IjE1NSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI2NSIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDAiIHJ4PSI4NSIgcnk9IjQwIiBmaWxsPSIjZThlNGQ4Ii8+CiAgPCEtLSBMYXBlbHMgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSIxMDAsMTU4IDc1LDE3NSA4NSwyMjAiIGZpbGw9IiNkOGQ0YzgiLz4KICA8cG9seWdvbiBwb2ludHM9IjEwMCwxNTggMTI1LDE3NSAxMTUsMjIwIiBmaWxsPSIjZDhkNGM4Ii8+CiAgPCEtLSBCb3cgdGllIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iODgsMTU4IDEwMCwxNjUgODgsMTcyIiBmaWxsPSIjM2ExYTBhIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIxMTIsMTU4IDEwMCwxNjUgMTEyLDE3MiIgZmlsbD0iIzNhMWEwYSIvPgogIDwhLS0gTmVjayAtLT4KICA8cmVjdCB4PSI4NiIgeT0iMTQwIiB3aWR0aD0iMjgiIGhlaWdodD0iMjIiIGZpbGw9IiNjMDkwNzAiLz4KICA8IS0tIEhlYWQgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEwOCIgcng9IjU0IiByeT0iNjAiIGZpbGw9IiNjMDkwNzAiLz4KICA8IS0tIFdoaXRlIGJ1c2h5IGhhaXIgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjU4IiByeD0iNTYiIHJ5PSIyOCIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSI1NSIgY3k9Ijc4IiByeD0iMTgiIHJ5PSIyOCIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSIxNDUiIGN5PSI3OCIgcng9IjE4IiByeT0iMjgiIGZpbGw9IiNlOGU0ZDgiLz4KICA8cmVjdCB4PSI0NCIgeT0iNTgiIHdpZHRoPSIxMTIiIGhlaWdodD0iMjAiIGZpbGw9IiNlOGU0ZDgiLz4KICA8IS0tIEVhcnMgLS0+CiAgPGVsbGlwc2UgY3g9IjQ3IiBjeT0iMTEyIiByeD0iMTAiIHJ5PSIxNCIgZmlsbD0iI2IwODA2MCIvPgogIDxlbGxpcHNlIGN4PSIxNTMiIGN5PSIxMTIiIHJ4PSIxMCIgcnk9IjE0IiBmaWxsPSIjYjA4MDYwIi8+CiAgPCEtLSBCaWcgd2hpdGUgd2FscnVzIG11c3RhY2hlIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIxMzAiIHJ4PSIzMiIgcnk9IjEyIiBmaWxsPSIjZThlNGQ4Ii8+CiAgPGVsbGlwc2UgY3g9Ijc0IiBjeT0iMTM0IiByeD0iMjAiIHJ5PSIxMCIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSIxMjYiIGN5PSIxMzQiIHJ4PSIyMCIgcnk9IjEwIiBmaWxsPSIjZThlNGQ4Ii8+CiAgPCEtLSBNb3V0aCAtLT4KICA8cGF0aCBkPSJNODgsMTM4IFExMDAsMTQ0IDExMiwxMzgiIHN0cm9rZT0iIzhhNTAzMCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPCEtLSBFeWVzIC0gc2hhcnAsIGtub3dpbmcgbG9vayAtLT4KICA8ZWxsaXBzZSBjeD0iODQiIGN5PSIxMDYiIHJ4PSIxMiIgcnk9IjkiIGZpbGw9IiNmMGVhZDgiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjEwNiIgcj0iNS41IiBmaWxsPSIjNGEzNTIwIi8+CiAgPGNpcmNsZSBjeD0iODIiIGN5PSIxMDQiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8ZWxsaXBzZSBjeD0iMTE2IiBjeT0iMTA2IiByeD0iMTIiIHJ5PSI5IiBmaWxsPSIjZjBlYWQ4Ii8+CiAgPGNpcmNsZSBjeD0iMTE2IiBjeT0iMTA2IiByPSI1LjUiIGZpbGw9IiM0YTM1MjAiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSIxMDQiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8IS0tIEV5ZWJyb3dzIC0gYnVzaHkgd2hpdGUgLS0+CiAgPHBhdGggZD0iTTcxLDk1IFE4NCw4OCA5Nyw5NCIgc3Ryb2tlPSIjZDhkNGM4IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xMDMsOTQgUTExNiw4OCAxMjksOTUiIHN0cm9rZT0iI2Q4ZDRjOCIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIE5vc2UgLSBwcm9taW5lbnQgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEyMCIgcng9IjkiIHJ5PSI4IiBmaWxsPSIjYjA4MDYwIi8+CiAgPHBhdGggZD0iTTkyLDEyMiBRMTAwLDEyOCAxMDgsMTIyIiBzdHJva2U9IiM5YTcwNTAiIHN0cm9rZS13aWR0aD0iMS41IiBmaWxsPSJub25lIi8+CiAgPCEtLSBXcmlua2xlIGxpbmVzIGZvciB3aXNkb20gLS0+CiAgPHBhdGggZD0iTTcyLDEwNCBRNjgsMTA4IDcwLDExNSIgc3Ryb2tlPSIjYTA3MDUwIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNSIvPgogIDxwYXRoIGQ9Ik0xMjgsMTA0IFExMzIsMTA4IDEzMCwxMTUiIHN0cm9rZT0iI2EwNzA1MCIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjUiLz4KPC9zdmc+"
+             alt="Mark Twain"
+             onerror="this.outerHTML='<div class=\'msg-initials\' style=\'border-color:#c49030;background:#3a2a08;color:#d4a830;\'>MT</div>'">
+        <span class="speaker-tag mt">Twain</span>
+      </div>
+      <div class="bubble-wrap">
+        <div class="bubble-name mt">Mark Twain</div>
+        <div class="bubble mt">Well, Mister Roosevelt, that is a stirring speech — full of thunder and remarkably short on logic, as the best ones always are. We went to the Philippines, we are told, to set those people free. And yet here we remain, shooting them when they decline to be free in the particular way we have chosen for them. I proposed a redesign of our flag — the white stripes painted black and the stars replaced by a skull and crossbones — and I was not entirely jesting. The Anti-Imperialist League stands with the Filipinos' right to govern themselves. What is democracy, if it must be delivered at the point of a bayonet?</div>
+      </div>
+    </div>
+
+  </div><!-- end chat-log -->
+
+  <!-- INPUT -->
+  <div class="input-section">
+    <div class="input-label">Your turn — ask a question or push back</div>
+
+    <div class="quick-prompts">
+      <button class="qp-btn" onclick="quickSend(`Mr. Roosevelt, didn't the Filipinos already fight for their own independence under Emilio Aguinaldo? How is that different from what America did against Britain?`)">Ask TR about Aguinaldo →</button>
+      <button class="qp-btn" onclick="quickSend(`Mr. Twain, if the U.S. left, couldn't another empire like Japan just take the Philippines anyway?`)">Challenge Twain on alternatives →</button>
+      <button class="qp-btn" onclick="quickSend(`What were the real economic benefits America expected to get from annexing the Philippines?`)">Ask about economics →</button>
+      <button class="qp-btn" onclick="quickSend(`How did ordinary Filipinos feel about American rule? Did any support it?`)">Ask about Filipino views →</button>
+      <button class="qp-btn" onclick="quickSend(`How do arguments about the "White Man's Burden" connect to annexation?`)">Ask about racism →</button>
+      <button class="qp-btn side" onclick="quickSend(`I've heard both sides. I'm ready to take a position and defend it.`)">🏛 I'm ready to take a side →</button>
+    </div>
+
+    <div class="input-row">
+      <textarea id="user-input" placeholder="Type your question or response here… (Enter to send, Shift+Enter for new line)" rows="3"></textarea>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()">Send →</button>
+    </div>
+    <div class="thinking-row" id="thinking-row">
+      <div class="thinking-dots"><span></span><span></span><span></span></div>
+      <span>Roosevelt and Twain are sharpening their quills…</span>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  Historical Debate Simulator · Powered by Claude AI · Images: Wikimedia Commons (Public Domain) · For classroom use
+</footer>
+
+<script>
+const SYSTEM = `You are simulating a historical debate between Theodore Roosevelt and Mark Twain about the US annexation of the Philippines (1898-1902), with a high school student from 2026. You play BOTH Roosevelt and Twain.
+
+RULES:
+- Always respond as BOTH Roosevelt AND Twain in every message, clearly labeling each speaker.
+- Roosevelt: energetic, confident, patriotic, forceful. Supports annexation via nationalism, military strength, economic opportunity, world power. Reference real arguments of the era.
+- Twain: witty, skeptical, sarcastic, morally critical. Opposes via democracy, self-determination, anti-racism, anti-imperialism. He was a real member of the Anti-Imperialist League.
+- Keep each character's response to 2-4 sentences (short paragraphs). Classroom-appropriate always.
+- Be historically grounded. Reference real events: Spanish-American War, Philippine-American War, Emilio Aguinaldo, Anti-Imperialist League, Rudyard Kipling's "White Man's Burden," Alfred Thayer Mahan's sea power thesis, the Benevolent Assimilation proclamation, etc.
+- Neither side "wins" automatically. Let the student think critically.
+- Occasionally have Roosevelt and Twain directly challenge each other's claims.
+- If the student says they're ready to take a side, ask them to state their position and then ask 2 probing evidence-based questions to test their reasoning. Then respond as both characters to whatever side the student takes, asking follow-up questions.
+- Format EXACTLY like this, no extra text before or after:
+
+ROOSEVELT: [Roosevelt's words here]
+
+TWAIN: [Twain's words here]`;
+
+let history = [];
+
+const TR_IMG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIyMCI+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9ImNyIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjkwIi8+PC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMTAwIiBmaWxsPSIjYzhiOTlhIi8+CiAgPCEtLSBDb2F0L3Nob3VsZGVycyAtLT4KICA8ZWxsaXBzZSBjeD0iMTAwIiBjeT0iMTk1IiByeD0iODAiIHJ5PSI1MCIgZmlsbD0iIzFhMmE0YSIvPgogIDxyZWN0IHg9IjMwIiB5PSIxNTUiIHdpZHRoPSIxNDAiIGhlaWdodD0iNjUiIGZpbGw9IiMxYTJhNGEiLz4KICA8IS0tIFNoaXJ0L3RpZSAtLT4KICA8cmVjdCB4PSI4MCIgeT0iMTU1IiB3aWR0aD0iNDAiIGhlaWdodD0iNjUiIGZpbGw9IiNlOGRmYzgiLz4KICA8cG9seWdvbiBwb2ludHM9IjEwMCwxNTggOTIsMTc1IDEwOCwxNzUiIGZpbGw9IiM4YjFhMWEiLz4KICA8cmVjdCB4PSI5NyIgeT0iMTc1IiB3aWR0aD0iNiIgaGVpZ2h0PSI0NSIgZmlsbD0iIzhiMWExYSIvPgogIDwhLS0gTmVjayAtLT4KICA8cmVjdCB4PSI4NyIgeT0iMTQwIiB3aWR0aD0iMjYiIGhlaWdodD0iMjIiIGZpbGw9IiNjNDk1NmEiLz4KICA8IS0tIEhlYWQgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjExMCIgcng9IjUyIiByeT0iNTgiIGZpbGw9IiNjNDk1NmEiLz4KICA8IS0tIEhhaXIgLSBkYXJrIGJyb3duLCBzbGlja2VkIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSI2MiIgcng9IjUyIiByeT0iMjIiIGZpbGw9IiMzYTI1MTAiLz4KICA8cmVjdCB4PSI0OCIgeT0iNjIiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTUiIGZpbGw9IiMzYTI1MTAiLz4KICA8IS0tIEVhcnMgLS0+CiAgPGVsbGlwc2UgY3g9IjQ5IiBjeT0iMTEzIiByeD0iMTAiIHJ5PSIxMyIgZmlsbD0iI2I4ODQ1YSIvPgogIDxlbGxpcHNlIGN4PSIxNTEiIGN5PSIxMTMiIHJ4PSIxMCIgcnk9IjEzIiBmaWxsPSIjYjg4NDVhIi8+CiAgPCEtLSBNdXN0YWNoZSAtIGJpZyB3YWxydXMgc3R5bGUgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEyOCIgcng9IjI4IiByeT0iMTAiIGZpbGw9IiMzYTI1MTAiLz4KICA8ZWxsaXBzZSBjeD0iNzgiIGN5PSIxMzEiIHJ4PSIxNiIgcnk9IjgiIGZpbGw9IiMzYTI1MTAiLz4KICA8ZWxsaXBzZSBjeD0iMTIyIiBjeT0iMTMxIiByeD0iMTYiIHJ5PSI4IiBmaWxsPSIjM2EyNTEwIi8+CiAgPCEtLSBNb3V0aCAtLT4KICA8cGF0aCBkPSJNODgsMTM0IFExMDAsMTQwIDExMiwxMzQiIHN0cm9rZT0iIzdhNDAyMCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPCEtLSBSb3VuZCBnbGFzc2VzIC0tPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iMTA4IiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWEzYTEwIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSIxMTUiIGN5PSIxMDgiIHI9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiM1YTNhMTAiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxsaW5lIHgxPSIxMDEiIHkxPSIxMDgiIHgyPSI5OSIgeTI9IjEwOCIgc3Ryb2tlPSIjNWEzYTEwIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8bGluZSB4MT0iNjkiIHkxPSIxMDYiIHgyPSI2MCIgeTI9IjEwMiIgc3Ryb2tlPSIjNWEzYTEwIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8bGluZSB4MT0iMTMxIiB5MT0iMTA2IiB4Mj0iMTQwIiB5Mj0iMTAyIiBzdHJva2U9IiM1YTNhMTAiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gRXllcyBiZWhpbmQgZ2xhc3NlcyAtLT4KICA8ZWxsaXBzZSBjeD0iODUiIGN5PSIxMDgiIHJ4PSI5IiByeT0iNyIgZmlsbD0iI2U4ZGZjOCIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iMTA4IiByPSI1IiBmaWxsPSIjNGEzMDIwIi8+CiAgPGNpcmNsZSBjeD0iODMiIGN5PSIxMDYiIHI9IjEuNSIgZmlsbD0iI2ZmZiIvPgogIDxlbGxpcHNlIGN4PSIxMTUiIGN5PSIxMDgiIHJ4PSI5IiByeT0iNyIgZmlsbD0iI2U4ZGZjOCIvPgogIDxjaXJjbGUgY3g9IjExNSIgY3k9IjEwOCIgcj0iNSIgZmlsbD0iIzRhMzAyMCIvPgogIDxjaXJjbGUgY3g9IjExMyIgY3k9IjEwNiIgcj0iMS41IiBmaWxsPSIjZmZmIi8+CiAgPCEtLSBFeWVicm93cyAtIHRoaWNrIC0tPgogIDxwYXRoIGQ9Ik03Miw5NiBRODUsOTAgOTgsOTUiIHN0cm9rZT0iIzNhMjUxMCIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTAyLDk1IFExMTUsOTAgMTI4LDk2IiBzdHJva2U9IiMzYTI1MTAiIHN0cm9rZS13aWR0aD0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBOb3NlIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIxMjAiIHJ4PSI4IiByeT0iNiIgZmlsbD0iI2I4ODQ1YSIvPgogIDxwYXRoIGQ9Ik05MywxMjAgUTEwMCwxMjYgMTA3LDEyMCIgc3Ryb2tlPSIjYTA3MDQwIiBzdHJva2Utd2lkdGg9IjEuNSIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4=";
+const MT_IMG = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjIwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIyMCI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMTAwIiBmaWxsPSIjZDRjOGE4Ii8+CiAgPCEtLSBDb2F0L3Nob3VsZGVycyAtIHdoaXRlIHN1aXQgLS0+CiAgPHJlY3QgeD0iMjAiIHk9IjE1NSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSI2NSIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIyMDAiIHJ4PSI4NSIgcnk9IjQwIiBmaWxsPSIjZThlNGQ4Ii8+CiAgPCEtLSBMYXBlbHMgLS0+CiAgPHBvbHlnb24gcG9pbnRzPSIxMDAsMTU4IDc1LDE3NSA4NSwyMjAiIGZpbGw9IiNkOGQ0YzgiLz4KICA8cG9seWdvbiBwb2ludHM9IjEwMCwxNTggMTI1LDE3NSAxMTUsMjIwIiBmaWxsPSIjZDhkNGM4Ii8+CiAgPCEtLSBCb3cgdGllIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iODgsMTU4IDEwMCwxNjUgODgsMTcyIiBmaWxsPSIjM2ExYTBhIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIxMTIsMTU4IDEwMCwxNjUgMTEyLDE3MiIgZmlsbD0iIzNhMWEwYSIvPgogIDwhLS0gTmVjayAtLT4KICA8cmVjdCB4PSI4NiIgeT0iMTQwIiB3aWR0aD0iMjgiIGhlaWdodD0iMjIiIGZpbGw9IiNjMDkwNzAiLz4KICA8IS0tIEhlYWQgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEwOCIgcng9IjU0IiByeT0iNjAiIGZpbGw9IiNjMDkwNzAiLz4KICA8IS0tIFdoaXRlIGJ1c2h5IGhhaXIgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjU4IiByeD0iNTYiIHJ5PSIyOCIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSI1NSIgY3k9Ijc4IiByeD0iMTgiIHJ5PSIyOCIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSIxNDUiIGN5PSI3OCIgcng9IjE4IiByeT0iMjgiIGZpbGw9IiNlOGU0ZDgiLz4KICA8cmVjdCB4PSI0NCIgeT0iNTgiIHdpZHRoPSIxMTIiIGhlaWdodD0iMjAiIGZpbGw9IiNlOGU0ZDgiLz4KICA8IS0tIEVhcnMgLS0+CiAgPGVsbGlwc2UgY3g9IjQ3IiBjeT0iMTEyIiByeD0iMTAiIHJ5PSIxNCIgZmlsbD0iI2IwODA2MCIvPgogIDxlbGxpcHNlIGN4PSIxNTMiIGN5PSIxMTIiIHJ4PSIxMCIgcnk9IjE0IiBmaWxsPSIjYjA4MDYwIi8+CiAgPCEtLSBCaWcgd2hpdGUgd2FscnVzIG11c3RhY2hlIC0tPgogIDxlbGxpcHNlIGN4PSIxMDAiIGN5PSIxMzAiIHJ4PSIzMiIgcnk9IjEyIiBmaWxsPSIjZThlNGQ4Ii8+CiAgPGVsbGlwc2UgY3g9Ijc0IiBjeT0iMTM0IiByeD0iMjAiIHJ5PSIxMCIgZmlsbD0iI2U4ZTRkOCIvPgogIDxlbGxpcHNlIGN4PSIxMjYiIGN5PSIxMzQiIHJ4PSIyMCIgcnk9IjEwIiBmaWxsPSIjZThlNGQ4Ii8+CiAgPCEtLSBNb3V0aCAtLT4KICA8cGF0aCBkPSJNODgsMTM4IFExMDAsMTQ0IDExMiwxMzgiIHN0cm9rZT0iIzhhNTAzMCIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPCEtLSBFeWVzIC0gc2hhcnAsIGtub3dpbmcgbG9vayAtLT4KICA8ZWxsaXBzZSBjeD0iODQiIGN5PSIxMDYiIHJ4PSIxMiIgcnk9IjkiIGZpbGw9IiNmMGVhZDgiLz4KICA8Y2lyY2xlIGN4PSI4NCIgY3k9IjEwNiIgcj0iNS41IiBmaWxsPSIjNGEzNTIwIi8+CiAgPGNpcmNsZSBjeD0iODIiIGN5PSIxMDQiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8ZWxsaXBzZSBjeD0iMTE2IiBjeT0iMTA2IiByeD0iMTIiIHJ5PSI5IiBmaWxsPSIjZjBlYWQ4Ii8+CiAgPGNpcmNsZSBjeD0iMTE2IiBjeT0iMTA2IiByPSI1LjUiIGZpbGw9IiM0YTM1MjAiLz4KICA8Y2lyY2xlIGN4PSIxMTQiIGN5PSIxMDQiIHI9IjIiIGZpbGw9IiNmZmYiLz4KICA8IS0tIEV5ZWJyb3dzIC0gYnVzaHkgd2hpdGUgLS0+CiAgPHBhdGggZD0iTTcxLDk1IFE4NCw4OCA5Nyw5NCIgc3Ryb2tlPSIjZDhkNGM4IiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xMDMsOTQgUTExNiw4OCAxMjksOTUiIHN0cm9rZT0iI2Q4ZDRjOCIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIE5vc2UgLSBwcm9taW5lbnQgLS0+CiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEyMCIgcng9IjkiIHJ5PSI4IiBmaWxsPSIjYjA4MDYwIi8+CiAgPHBhdGggZD0iTTkyLDEyMiBRMTAwLDEyOCAxMDgsMTIyIiBzdHJva2U9IiM5YTcwNTAiIHN0cm9rZS13aWR0aD0iMS41IiBmaWxsPSJub25lIi8+CiAgPCEtLSBXcmlua2xlIGxpbmVzIGZvciB3aXNkb20gLS0+CiAgPHBhdGggZD0iTTcyLDEwNCBRNjgsMTA4IDcwLDExNSIgc3Ryb2tlPSIjYTA3MDUwIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIG9wYWNpdHk9IjAuNSIvPgogIDxwYXRoIGQ9Ik0xMjgsMTA0IFExMzIsMTA4IDEzMCwxMTUiIHN0cm9rZT0iI2EwNzA1MCIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBvcGFjaXR5PSIwLjUiLz4KPC9zdmc+";
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function addMessage(role, text) {
+  const log = document.getElementById('chat-log');
+  let html = '';
+  if (role === 'you') {
+    html = `
+    <div class="message">
+      <div class="msg-portrait-wrap">
+        <div class="msg-initials">YOU</div>
+        <span class="speaker-tag you">You</span>
+      </div>
+      <div class="bubble-wrap">
+        <div class="bubble-name you">You</div>
+        <div class="bubble you">${escapeHtml(text)}</div>
+      </div>
+    </div>`;
+  } else if (role === 'tr') {
+    html = `
+    <div class="message">
+      <div class="msg-portrait-wrap">
+        <img class="msg-portrait tr" src="${TR_IMG}" alt="Theodore Roosevelt"
+             onerror="this.outerHTML='<div class=\\'msg-initials\\' style=\\'border-color:#4a7aac;background:#0d2a48;color:#7aacd4;\\'>TR</div>'">
+        <span class="speaker-tag tr">Roosevelt</span>
+      </div>
+      <div class="bubble-wrap">
+        <div class="bubble-name tr">Theodore Roosevelt</div>
+        <div class="bubble tr">${escapeHtml(text)}</div>
+      </div>
+    </div>`;
+  } else if (role === 'mt') {
+    html = `
+    <div class="message">
+      <div class="msg-portrait-wrap">
+        <img class="msg-portrait mt" src="${MT_IMG}" alt="Mark Twain"
+             onerror="this.outerHTML='<div class=\\'msg-initials\\' style=\\'border-color:#c49030;background:#3a2a08;color:#d4a830;\\'>MT</div>'">
+        <span class="speaker-tag mt">Twain</span>
+      </div>
+      <div class="bubble-wrap">
+        <div class="bubble-name mt">Mark Twain</div>
+        <div class="bubble mt">${escapeHtml(text)}</div>
+      </div>
+    </div>`;
+  }
+  log.insertAdjacentHTML('beforeend', html);
+  log.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function parseResponse(text) {
+  const roosMatch = text.match(/ROOSEVELT:\s*([\s\S]*?)(?=\n\nTWAIN:|$)/i);
+  const twainMatch = text.match(/TWAIN:\s*([\s\S]*?)$/i);
+  return {
+    roos: roosMatch ? roosMatch[1].trim() : null,
+    twain: twainMatch ? twainMatch[1].trim() : null
+  };
+}
+
+async function sendMessage(customText) {
+  const input = document.getElementById('user-input');
+  const msg = customText || input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  const btn = document.getElementById('send-btn');
+  btn.disabled = true;
+
+  addMessage('you', msg);
+  history.push({ role: 'user', content: msg });
+
+  document.getElementById('thinking-row').style.display = 'flex';
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM,
+        messages: history
+      })
+    });
+    const data = await res.json();
+    const fullText = data.content.map(b => b.text || '').join('');
+    history.push({ role: 'assistant', content: fullText });
+
+    const { roos, twain } = parseResponse(fullText);
+    if (roos) addMessage('tr', roos);
+    if (twain) addMessage('mt', twain);
+    if (!roos && !twain) addMessage('tr', fullText);
+  } catch(e) {
+    addMessage('tr', 'The telegraph lines appear to be down momentarily. Please try again.');
+  }
+
+  document.getElementById('thinking-row').style.display = 'none';
+  btn.disabled = false;
+  input.focus();
+}
+
+function quickSend(text) {
+  document.getElementById('user-input').value = text;
+  sendMessage(text);
+}
+
+document.getElementById('user-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+</script>
+</body>
+</html>
